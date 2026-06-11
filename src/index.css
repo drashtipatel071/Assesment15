@@ -1,13 +1,376 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
+  background: #f8fafc;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: Inter, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.glass {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.7);
 }
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+}
+
+.gradient-primary {
+  background: linear-gradient(
+    135deg,
+    #3b82f6,
+    #8b5cf6
+  );
+}
+
+.gradient-success {
+  background: linear-gradient(
+    135deg,
+    #10b981,
+    #14b8a6
+  );
+}
+
+.gradient-warning {
+  background: linear-gradient(
+    135deg,
+    #f59e0b,
+    #f97316
+  );
+}
+
+.gradient-danger {
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+  );
+}
+
+.gradient-primary {
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #8b5cf6
+  );
+}
+
+.gradient-success {
+  background: linear-gradient(
+    135deg,
+    #10b981,
+    #14b8a6
+  );
+}
+
+.gradient-warning {
+  background: linear-gradient(
+    135deg,
+    #f59e0b,
+    #f97316
+  );
+}
+
+.gradient-danger {
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    #ec4899
+  );
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  color: #1f2937;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.space-y-6 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.text-4xl {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.font-bold {
+  font-weight: 800;
+}
+
+.text-slate-500 {
+  color: #6b7280;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+/* =========================
+   GRID (STATS)
+========================= */
+
+.grid {
+  display: grid;
+}
+
+.md\:grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gap-6 {
+  gap: 24px;
+}
+
+/* Stat Cards */
+.bg-white {
+  background: white;
+}
+
+.rounded-3xl {
+  border-radius: 18px;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.p-6 {
+  padding: 24px;
+}
+
+.text-4xl {
+  font-size: 32px;
+}
+
+.text-red-500 {
+  color: #ef4444;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.bg-gradient-to-r {
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+}
+
+.text-white {
+  color: white;
+}
+
+.shadow-xl {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Input wrapper */
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.left-4 {
+  left: 16px;
+}
+
+.top-1\/2 {
+  top: 50%;
+}
+
+.-translate-y-1\/2 {
+  transform: translateY(-50%);
+}
+
+.text-slate-400 {
+  color: #94a3b8;
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 12px 12px 12px 44px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+}
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+
+.md\:grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.xl\:grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.hover\:-translate-y-2:hover {
+  transform: translateY(-8px);
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+/* Product image */
+.w-full {
+  width: 100%;
+}
+
+.h-52 {
+  height: 208px;
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.rounded-full {
+  border-radius: 999px;
+}
+
+.text-xs {
+  font-size: 12px;
+}
+
+.px-3 {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.py-1 {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Category */
+.bg-purple-100 {
+  background: #ede9fe;
+}
+
+.text-purple-700 {
+  color: #6d28d9;
+}
+
+/* Stock */
+.bg-green-100 {
+  background: #dcfce7;
+}
+
+.text-green-700 {
+  color: #166534;
+}
+
+/* =========================
+   PRICE
+========================= */
+
+.text-2xl {
+  font-size: 24px;
+}
+
+.text-purple-600 {
+  color: #7c3aed;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.flex {
+  display: flex;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.mt-5 {
+  margin-top: 20px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.p-3 {
+  padding: 12px;
+}
+
+.rounded-xl {
+  border-radius: 12px;
+}
+
+/* Button colors */
+.bg-blue-100 {
+  background: #dbeafe;
+}
+
+.text-blue-600 {
+  color: #2563eb;
+}
+
+.bg-yellow-100 {
+  background: #fef9c3;
+}
+
+.text-yellow-600 {
+  color: #ca8a04;
+}
+
+.bg-red-100 {
+  background: #fee2e2;
+}
+
+.text-red-600 {
+  color: #dc2626;
+}
+
