@@ -7,10 +7,14 @@ import {
   FaEnvelope,
 } from "react-icons/fa";
 import { useDashboard } from "../../context/DashboardContext";
-import { useEffect } from "react";
+import { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Header = () => {
   const { theme, setTheme } = useDashboard();
+
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const headerRef = useRef(null);
 
   const handleThemeToggle = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
@@ -24,15 +28,39 @@ const Header = () => {
       document.documentElement.classList.remove('dark');
     }
   }, [theme]);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const dropdownVariants = {
+    hidden: { opacity: 0, y: 10, scale: 0.95, pointerEvents: "none" },
+    visible: { opacity: 1, y: 0, scale: 1, pointerEvents: "auto", transition: { type: "spring", stiffness: 300, damping: 24 } },
+    exit: { opacity: 0, y: 10, scale: 0.95, transition: { duration: 0.2 } }
+  };
+  
   return (
-    <header
+    <motion.header
+      ref={headerRef}
+      initial={{ y: -50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
       className="
       sticky
       top-0
       z-50
-      glass-card
+      bg-white/70
+      dark:bg-[#0b0c10]/70
+      backdrop-blur-glass
       border-b
       border-slate-200
+      dark:border-white/5
       px-8
       py-4
       flex
@@ -42,7 +70,7 @@ const Header = () => {
       "
     >
       {/* Left Section */}
-      <div>
+      <motion.div initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
         <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
           Dashboard Overview
         </h1>
@@ -50,12 +78,12 @@ const Header = () => {
         <p className="text-slate-500 text-sm mt-1 dark:text-slate-300">
           Welcome back 👋 Here's what's happening today.
         </p>
-      </div>
+      </motion.div>
 
       {/* Right Section */}
       <div className="flex items-center gap-5">
         {/* Search */}
-        <div className="relative hidden md:block">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="relative hidden md:block">
           <FaSearch
             className="
             absolute
@@ -77,117 +105,216 @@ const Header = () => {
             rounded-2xl
             border
             border-slate-200
+            bg-white/50
+            dark:bg-white/5
+            dark:border-white/10
+            dark:text-white
             focus:outline-none
             focus:ring-2
-            focus:ring-purple-500
+            focus:ring-neon-purple
+            transition-all
             "
           />
-        </div>
+        </motion.div>
 
         {/* Message Icon */}
-        <button
-          onClick={() => alert("Messages clicked!")}
-          className="
-          relative
-          p-3
-          rounded-xl
-          bg-slate-100
-          hover:bg-slate-200
-          transition
-          dark:bg-slate-700
-          dark:hover:bg-slate-600
-          dark:text-white
-          "
-        >
-          <FaEnvelope />
-        </button>
-
-        {/* Notification */}
-        <button
-          onClick={() => alert("Notifications clicked!")}
-          className="
-          relative
-          p-3
-          rounded-xl
-          bg-slate-100
-          hover:bg-slate-200
-          transition
-          dark:bg-slate-700
-          dark:hover:bg-slate-600
-          dark:text-white
-          "
-        >
-          <FaBell />
-
-          <span
+        <div className="relative">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setOpenDropdown(openDropdown === 'messages' ? null : 'messages')}
             className="
-            absolute
-            -top-1
-            -right-1
-            bg-red-500
-            text-white
-            text-xs
-            h-5
-            w-5
-            rounded-full
-            flex
-            items-center
-            justify-center
+            relative
+            p-3
+            rounded-xl
+            bg-neon-purple/10
+            text-neon-purple
+            hover:bg-neon-purple/20
+            transition
+            dark:bg-neon-purple/20
+            dark:hover:bg-neon-purple/30
+            dark:text-purple-300
             "
           >
-            3
-          </span>
-        </button>
+            <FaEnvelope />
+          </motion.button>
+          <AnimatePresence>
+            {openDropdown === 'messages' && (
+              <motion.div
+                variants={dropdownVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="absolute right-0 mt-3 w-72 bg-white dark:bg-[#12141a] rounded-2xl shadow-xl border border-slate-200 dark:border-white/10 overflow-hidden z-50"
+              >
+                <div className="p-4 border-b border-slate-200 dark:border-white/10">
+                  <h3 className="font-semibold text-slate-800 dark:text-white">Messages</h3>
+                </div>
+                <div className="p-4 text-center text-sm text-slate-500 dark:text-slate-400">
+                  No new messages.
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Notification */}
+        <div className="relative">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setOpenDropdown(openDropdown === 'notifications' ? null : 'notifications')}
+            className="
+            relative
+            p-3
+            rounded-xl
+            bg-neon-purple/10
+            text-neon-purple
+            hover:bg-neon-purple/20
+            transition
+            dark:bg-neon-purple/20
+            dark:hover:bg-neon-purple/30
+            dark:text-purple-300
+            "
+          >
+            <FaBell />
+
+            <span
+              className="
+              absolute
+              -top-1
+              -right-1
+              bg-neon-pink
+              text-white
+              text-xs
+              h-5
+              w-5
+              rounded-full
+              flex
+              items-center
+              justify-center
+              animate-pulse-slow
+              "
+            >
+              3
+            </span>
+          </motion.button>
+          <AnimatePresence>
+            {openDropdown === 'notifications' && (
+              <motion.div
+                variants={dropdownVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="absolute right-0 mt-3 w-80 bg-white dark:bg-[#12141a] rounded-2xl shadow-xl border border-slate-200 dark:border-white/10 overflow-hidden z-50"
+              >
+                <div className="p-4 border-b border-slate-200 dark:border-white/10 flex justify-between items-center">
+                  <h3 className="font-semibold text-slate-800 dark:text-white">Notifications</h3>
+                  <span className="text-xs text-neon-purple cursor-pointer hover:underline">Mark all as read</span>
+                </div>
+                <div className="flex flex-col">
+                  <div className="p-4 border-b border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/5 cursor-pointer transition">
+                    <p className="text-sm font-medium text-slate-800 dark:text-white">New User Registered</p>
+                    <p className="text-xs text-slate-500 mt-1">2 minutes ago</p>
+                  </div>
+                  <div className="p-4 border-b border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/5 cursor-pointer transition">
+                    <p className="text-sm font-medium text-slate-800 dark:text-white">Product Stock Low</p>
+                    <p className="text-xs text-slate-500 mt-1">1 hour ago</p>
+                  </div>
+                  <div className="p-4 hover:bg-slate-50 dark:hover:bg-white/5 cursor-pointer transition">
+                    <p className="text-sm font-medium text-slate-800 dark:text-white">Weekly Report Ready</p>
+                    <p className="text-xs text-slate-500 mt-1">Yesterday</p>
+                  </div>
+                </div>
+                <div className="p-3 bg-slate-50 dark:bg-white/5 text-center text-sm text-neon-purple font-medium cursor-pointer hover:bg-slate-100 dark:hover:bg-white/10 transition">
+                  View all notifications
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         {/* Theme Button */}
-        <button
+        <motion.button
+          whileHover={{ scale: 1.05, rotate: 180 }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ duration: 0.3 }}
           onClick={handleThemeToggle}
           className="
           p-3
           rounded-xl
-          bg-slate-100
-          hover:bg-slate-200
+          bg-neon-purple/10
+          text-neon-purple
+          hover:bg-neon-purple/20
           transition
-          dark:bg-slate-700
-          dark:hover:bg-slate-600
-          dark:text-white
+          dark:bg-neon-purple/20
+          dark:hover:bg-neon-purple/30
+          dark:text-purple-300
           "
         >
-          {theme === 'dark' ? <FaSun /> : <FaMoon />}
-        </button>
+          {theme === 'dark' ? <FaSun className="text-yellow-400" /> : <FaMoon className="text-slate-700" />}
+        </motion.button>
 
         {/* Profile */}
-        <div
-          onClick={() => alert("Profile clicked!")}
-          className="
-          flex
-          items-center
-          gap-3
-          bg-slate-100
-          px-3
-          py-2
-          rounded-2xl
-          cursor-pointer
-          dark:bg-slate-700
-          dark:text-white
-          "
-        >
-          <FaUserCircle
-            className="text-4xl text-purple-600"
-          />
+        <div className="relative">
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => setOpenDropdown(openDropdown === 'profile' ? null : 'profile')}
+            className="
+            flex
+            items-center
+            gap-3
+            bg-slate-100/80
+            px-3
+            py-2
+            rounded-2xl
+            cursor-pointer
+            dark:bg-white/5
+            dark:hover:bg-white/10
+            dark:text-white
+            transition
+            "
+          >
+            <FaUserCircle
+              className="text-4xl text-neon-purple drop-shadow-[0_0_8px_rgba(177,75,244,0.5)]"
+            />
 
-          <div className="hidden md:block">
-            <h4 className="font-semibold text-slate-800">
-              Admin User
-            </h4>
+            <div className="hidden md:block">
+              <h4 className="font-semibold text-slate-800 dark:text-white">
+                Drashti Patel
+              </h4>
 
-            <p className="text-xs text-slate-500">
-              Administrator
-            </p>
-          </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Administrator
+              </p>
+            </div>
+          </motion.div>
+          <AnimatePresence>
+            {openDropdown === 'profile' && (
+              <motion.div
+                variants={dropdownVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="absolute right-0 mt-3 w-56 bg-white dark:bg-[#12141a] rounded-2xl shadow-xl border border-slate-200 dark:border-white/10 overflow-hidden z-50 py-2"
+              >
+                <div className="px-4 py-2 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer transition text-sm font-medium text-slate-700 dark:text-slate-200">
+                  My Profile
+                </div>
+                <div className="px-4 py-2 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer transition text-sm font-medium text-slate-700 dark:text-slate-200">
+                  Settings
+                </div>
+                <div className="border-t border-slate-200 dark:border-white/10 my-1"></div>
+                <div className="px-4 py-2 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer transition text-sm font-medium text-red-600 dark:text-red-400">
+                  Sign out
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 };
 

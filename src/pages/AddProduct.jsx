@@ -6,6 +6,7 @@ import {
   FaImage,
   FaTags,
 } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 const AddProduct = () => {
   const {
@@ -22,11 +23,15 @@ const AddProduct = () => {
   }, [reset]);
 
   return (
-    <div className="space-y-6">
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-6"
+    >
 
       {/* Page Header */}
       <div>
-        <h1 className="text-4xl font-bold dark:text-white">
+        <h1 className="text-4xl font-extrabold tracking-tight dark:text-white drop-shadow-md">
           Add New Product
         </h1>
 
@@ -38,11 +43,8 @@ const AddProduct = () => {
       {/* Form Card */}
       <div
         className="
-        bg-sky-50
-        dark:bg-sky-900
-        dark:text-white
-        rounded-3xl
-        shadow-lg
+        glass-card-premium
+        rounded-[32px]
         p-8
         "
       >
@@ -76,10 +78,16 @@ const AddProduct = () => {
                 pr-4
                 py-3
                 border
+                border-slate-200
+                dark:border-white/10
+                bg-white/50
+                dark:bg-white/5
+                dark:text-white
                 rounded-2xl
                 focus:outline-none
                 focus:ring-2
-                focus:ring-purple-500
+                focus:ring-neon-purple
+                transition-all
                 "
                 {...register("name", {
                   required: "Product name is required",
@@ -122,10 +130,16 @@ const AddProduct = () => {
                   pr-4
                   py-3
                   border
+                  border-slate-200
+                  dark:border-white/10
+                  bg-white/50
+                  dark:bg-white/5
+                  dark:text-white
                   rounded-2xl
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-purple-500
+                  focus:ring-neon-purple
+                  transition-all
                   "
                   {...register("price", {
                     required: "Price is required",
@@ -163,10 +177,16 @@ const AddProduct = () => {
                   pr-4
                   py-3
                   border
+                  border-slate-200
+                  dark:border-white/10
+                  bg-white/50
+                  dark:bg-white/5
+                  dark:text-white
                   rounded-2xl
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-purple-500
+                  focus:ring-neon-purple
+                  transition-all
                   "
                   {...register("category", {
                     required: "Category is required",
@@ -227,10 +247,16 @@ const AddProduct = () => {
                 pr-4
                 py-3
                 border
+                border-slate-200
+                dark:border-white/10
+                bg-white/50
+                dark:bg-white/5
+                dark:text-white
                 rounded-2xl
                 focus:outline-none
                 focus:ring-2
-                focus:ring-purple-500
+                focus:ring-neon-purple
+                transition-all
                 "
                 {...register("image")}
               />
@@ -249,11 +275,17 @@ const AddProduct = () => {
               className="
               w-full
               border
+              border-slate-200
+              dark:border-white/10
+              bg-white/50
+              dark:bg-white/5
+              dark:text-white
               rounded-2xl
               p-4
               focus:outline-none
               focus:ring-2
-              focus:ring-purple-500
+              focus:ring-neon-purple
+              transition-all
               "
               {...register("description")}
             />
@@ -261,44 +293,52 @@ const AddProduct = () => {
 
           {/* Buttons */}
           <div className="flex gap-4">
-            <button
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               type="submit"
               className="
               bg-gradient-to-r
-              from-purple-600
-              to-pink-500
+              from-neon-purple
+              to-neon-blue
               text-white
               px-8
               py-3
               rounded-2xl
               font-semibold
-              hover:scale-105
-              transition
-              shadow-lg
+              shadow-neon
               "
             >
               Save Product
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               type="button"
               onClick={() => reset()}
               className="
               border
+              border-slate-200
+              dark:border-white/10
+              bg-white/50
+              dark:bg-white/5
+              dark:text-white
               px-8
               py-3
               rounded-2xl
               hover:bg-slate-100
+              dark:hover:bg-white/10
               transition
               "
             >
               Reset
-            </button>
+            </motion.button>
           </div>
 
         </form>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

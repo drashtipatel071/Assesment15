@@ -10,8 +10,9 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useCallback } from "react";
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
+  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from "recharts";
+import { motion } from "framer-motion";
 
 import StatCard from "../components/cards/StatCard";
 
@@ -30,11 +31,30 @@ const Dashboard = () => {
   const handleNavigate = useCallback((path) => {
     navigate(path);
   }, [navigate]);
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.15 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  };
+
   return (
-    <div className="space-y-8">
+    <motion.div 
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-8"
+    >
 
       {/* Welcome Banner */}
-      <div
+      <motion.div
+        variants={itemVariants}
         className="
         bg-gradient-to-r
         from-purple-600
@@ -89,10 +109,11 @@ const Dashboard = () => {
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Stats Cards */}
-      <div
+      <motion.div
+        variants={itemVariants}
         className="
         grid
         grid-cols-1
@@ -128,10 +149,12 @@ const Dashboard = () => {
           icon={<FaBox />}
           color="gradient-danger"
         />
-      </div>
+      </motion.div>
 
       {/* Analytics Section */}
-      <div
+      <motion.div
+        id="analytics-section"
+        variants={itemVariants}
         className="
         grid
         lg:grid-cols-3
@@ -142,11 +165,9 @@ const Dashboard = () => {
         <div
           className="
           lg:col-span-2
-          bg-white
-          dark:bg-slate-900
-          rounded-3xl
+          glass-card-premium
+          rounded-[24px]
           p-6
-          shadow-lg
           "
         >
           <div className="flex justify-between items-center mb-6">
@@ -169,8 +190,6 @@ const Dashboard = () => {
             className="
             h-72
             rounded-2xl
-            bg-white
-            dark:bg-slate-800
             flex
             items-center
             justify-center
@@ -180,22 +199,36 @@ const Dashboard = () => {
             "
           >
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} />
-                <YAxis axisLine={false} tickLine={false} />
+              <AreaChart data={data}>
+                <defs>
+                  <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#b14bf4" stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor="#b14bf4" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.1)" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} stroke="#888" />
+                <YAxis axisLine={false} tickLine={false} stroke="#888" />
                 <Tooltip 
-                  contentStyle={{ borderRadius: '10px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  contentStyle={{ 
+                    borderRadius: '16px', 
+                    border: '1px solid rgba(255,255,255,0.1)', 
+                    background: 'rgba(18, 20, 26, 0.8)',
+                    backdropFilter: 'blur(8px)',
+                    color: '#fff'
+                  }}
+                  itemStyle={{ color: '#00f0ff' }}
                 />
-                <Line 
+                <Area 
                   type="monotone" 
                   dataKey="revenue" 
-                  stroke="#8b5cf6" 
+                  stroke="#00f0ff" 
                   strokeWidth={3}
-                  dot={{ r: 4, strokeWidth: 2 }}
-                  activeDot={{ r: 6 }}
+                  fillOpacity={1} 
+                  fill="url(#colorRevenue)"
+                  activeDot={{ r: 8, fill: '#b14bf4', stroke: '#fff', strokeWidth: 2 }}
                 />
-              </LineChart>
+              </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
@@ -203,11 +236,9 @@ const Dashboard = () => {
         {/* Activity Panel */}
         <div
           className="
-          bg-white
-          dark:bg-slate-900
-          rounded-3xl
+          glass-card-premium
+          rounded-[24px]
           p-6
-          shadow-lg
           "
         >
           <h2 className="text-xl font-bold mb-5">
@@ -254,16 +285,15 @@ const Dashboard = () => {
 
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Quick Actions */}
-      <div
+      <motion.div
+        variants={itemVariants}
         className="
-        bg-white
-        dark:bg-slate-900
-        rounded-3xl
+        glass-card-premium
+        rounded-[24px]
         p-6
-        shadow-lg
         "
       >
         <h2 className="text-xl font-bold mb-5">
@@ -299,7 +329,7 @@ const Dashboard = () => {
           </button>
 
           <button
-            onClick={() => handleNavigate('/')}
+            onClick={() => handleNavigate('/reports')}
             className="
             p-5
             rounded-2xl
@@ -312,9 +342,9 @@ const Dashboard = () => {
           </button>
 
         </div>
-      </div>
+      </motion.div>
 
-    </div>
+    </motion.div>
   );
 };
 

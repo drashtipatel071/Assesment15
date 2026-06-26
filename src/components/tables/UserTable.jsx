@@ -4,7 +4,7 @@ import {
   FaEye,
 } from "react-icons/fa";
 
-const UserTable = ({ users }) => {
+const UserTable = ({ users, onView, onEdit, onDelete }) => {
   return (
     <div
       className="
@@ -122,42 +122,54 @@ const UserTable = ({ users }) => {
                 <td className="p-4">
                   <div className="flex gap-3">
                     <button
+                      onClick={() => onView(user)}
                       className="
-                      p-2
+                      px-3
+                      py-1
                       rounded-lg
                       bg-blue-100
                       text-blue-600
-                      hover:scale-110
+                      hover:bg-blue-200
                       transition
+                      font-medium
                       "
+                      title="View"
                     >
-                      <FaEye />
+                      View
                     </button>
 
                     <button
+                      onClick={() => onEdit(user)}
                       className="
-                      p-2
+                      px-3
+                      py-1
                       rounded-lg
                       bg-yellow-100
                       text-yellow-600
-                      hover:scale-110
+                      hover:bg-yellow-200
                       transition
+                      font-medium
                       "
+                      title="Edit"
                     >
-                      <FaEdit />
+                      Edit
                     </button>
 
                     <button
+                      onClick={() => onDelete(user.id)}
                       className="
-                      p-2
+                      px-3
+                      py-1
                       rounded-lg
                       bg-red-100
                       text-red-600
-                      hover:scale-110
+                      hover:bg-red-200
                       transition
+                      font-medium
                       "
+                      title="Delete"
                     >
-                      <FaTrash />
+                      Delete
                     </button>
                   </div>
                 </td>

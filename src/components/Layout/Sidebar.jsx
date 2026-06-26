@@ -4,6 +4,7 @@ import {
   FaUsers,
   FaBox,
   FaPlus,
+  FaChartBar
 } from "react-icons/fa";
 
 const Sidebar = () => {
@@ -12,9 +13,11 @@ const Sidebar = () => {
       className="
       w-72
       bg-gradient-to-b
-      from-slate-950
-      via-slate-900
-      to-purple-950
+      from-black
+      via-black
+      to-[#0a0a0a]
+      border-r
+      border-white/5
       text-white
       min-h-screen
       "
@@ -60,6 +63,14 @@ const Sidebar = () => {
         >
           <FaPlus className="inline mr-3" />
           Add Product
+        </NavLink>
+
+        <NavLink
+          to="/reports"
+          className="mx-3 my-1 p-4 rounded-xl hover:bg-slate-800"
+        >
+          <FaChartBar className="inline mr-3" />
+          Reports
         </NavLink>
       </nav>
     </aside>

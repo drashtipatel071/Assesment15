@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from "react";
 const DashboardContext = createContext();
 
 export const DashboardProvider = ({ children }) => {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
 
   return (
     <DashboardContext.Provider

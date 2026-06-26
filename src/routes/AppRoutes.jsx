@@ -24,6 +24,10 @@ const AddProduct = lazy(() =>
   import("../pages/AddProduct")
 );
 
+const Reports = lazy(() =>
+  import("../pages/Reports")
+);
+
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -50,6 +54,11 @@ const AppRoutes = () => {
           <Route
             path="add-product"
             element={<AddProduct />}
+          />
+
+          <Route
+            path="reports"
+            element={<Reports />}
           />
         </Route>
       </Routes>
