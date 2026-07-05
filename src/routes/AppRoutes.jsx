@@ -28,6 +28,14 @@ const Reports = lazy(() =>
   import("../pages/Reports")
 );
 
+const Profile = lazy(() =>
+  import("../pages/Profile")
+);
+
+const Notifications = lazy(() =>
+  import("../pages/Notifications")
+);
+
 const AppRoutes = () => {
   return (
     <BrowserRouter>
@@ -59,6 +67,16 @@ const AppRoutes = () => {
           <Route
             path="reports"
             element={<Reports />}
+          />
+
+          <Route
+            path="profile"
+            element={<Profile />}
+          />
+
+          <Route
+            path="notifications"
+            element={<Notifications />}
           />
         </Route>
       </Routes>

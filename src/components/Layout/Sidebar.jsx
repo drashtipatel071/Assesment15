@@ -19,7 +19,7 @@ const Sidebar = () => {
       border-r
       border-white/5
       text-white
-      min-h-screen
+      h-full
       "
     >
       <h2

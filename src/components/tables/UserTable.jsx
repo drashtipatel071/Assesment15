@@ -1,8 +1,3 @@
-import {
-  FaEdit,
-  FaTrash,
-  FaEye,
-} from "react-icons/fa";
 
 const UserTable = ({ users, onView, onEdit, onDelete }) => {
   return (

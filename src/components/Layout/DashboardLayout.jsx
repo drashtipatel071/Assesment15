@@ -7,7 +7,7 @@ const DashboardLayout = () => {
   const location = useLocation();
 
   return (
-    <div className="flex bg-slate-50 dark:bg-dark-bg min-h-screen text-slate-800 dark:text-slate-200 overflow-hidden relative">
+    <div className="flex bg-slate-50 dark:bg-dark-bg h-screen w-full text-slate-800 dark:text-slate-200 overflow-hidden relative">
       {/* Background ambient light for advanced mode */}
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-purple-500/20 dark:bg-purple-600/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/20 dark:bg-blue-600/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />

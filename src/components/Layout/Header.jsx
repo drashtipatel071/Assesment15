@@ -6,12 +6,15 @@ import {
   FaSun,
   FaEnvelope,
 } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
 import { useDashboard } from "../../context/DashboardContext";
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Header = () => {
   const { theme, setTheme } = useDashboard();
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState("");
 
   const [openDropdown, setOpenDropdown] = useState(null);
   const headerRef = useRef(null);
@@ -19,6 +22,34 @@ const Header = () => {
   const handleThemeToggle = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
+  };
+
+  const handleSearchChange = (e) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    
+    const query = value.trim().toLowerCase();
+    
+    if (query.length >= 3) {
+      const routes = [
+        { name: "dashboard", path: "/" },
+        { name: "home", path: "/" },
+        { name: "products", path: "/products" },
+        { name: "users", path: "/users" },
+        { name: "reports", path: "/reports" },
+        { name: "profile", path: "/profile" },
+        { name: "add product", path: "/add-product" },
+      ];
+      
+      const matches = routes.filter(r => r.name.startsWith(query));
+      
+      // Navigate only if there is exactly one match to avoid ambiguity
+      // (e.g., 'pro' matches both 'products' and 'profile', so it waits for more letters)
+      if (matches.length === 1) {
+        navigate(matches[0].path);
+        setSearchQuery(""); // Clear after searching
+      }
+    }
   };
 
   useEffect(() => {
@@ -96,7 +127,9 @@ const Header = () => {
 
           <input
             type="text"
-            placeholder="Search..."
+            placeholder="Search pages (e.g. Products)..."
+            value={searchQuery}
+            onChange={handleSearchChange}
             className="
             pl-11
             pr-4
@@ -226,7 +259,13 @@ const Header = () => {
                     <p className="text-xs text-slate-500 mt-1">Yesterday</p>
                   </div>
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-white/5 text-center text-sm text-neon-purple font-medium cursor-pointer hover:bg-slate-100 dark:hover:bg-white/10 transition">
+                <div 
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    navigate('/notifications');
+                  }}
+                  className="p-3 bg-slate-50 dark:bg-white/5 text-center text-sm text-neon-purple font-medium cursor-pointer hover:bg-slate-100 dark:hover:bg-white/10 transition"
+                >
                   View all notifications
                 </div>
               </motion.div>
@@ -299,12 +338,13 @@ const Header = () => {
                 exit="exit"
                 className="absolute right-0 mt-3 w-56 bg-white dark:bg-[#12141a] rounded-2xl shadow-xl border border-slate-200 dark:border-white/10 overflow-hidden z-50 py-2"
               >
-                <div className="px-4 py-2 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer transition text-sm font-medium text-slate-700 dark:text-slate-200">
+                <Link 
+                  to="/profile"
+                  onClick={() => setOpenDropdown(null)}
+                  className="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer transition text-sm font-medium text-slate-700 dark:text-slate-200"
+                >
                   My Profile
-                </div>
-                <div className="px-4 py-2 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer transition text-sm font-medium text-slate-700 dark:text-slate-200">
-                  Settings
-                </div>
+                </Link>
                 <div className="border-t border-slate-200 dark:border-white/10 my-1"></div>
                 <div className="px-4 py-2 hover:bg-red-50 dark:hover:bg-red-500/10 cursor-pointer transition text-sm font-medium text-red-600 dark:text-red-400">
                   Sign out

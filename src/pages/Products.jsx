@@ -5,6 +5,7 @@ import {
   FaEye,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 const products = [
   {
@@ -46,6 +47,13 @@ const products = [
 ];
 
 const Products = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProducts = products.filter(product =>
+    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    product.category.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -134,6 +142,8 @@ const Products = () => {
 
           <input
             type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search products..."
             className="
             w-full
@@ -165,7 +175,7 @@ const Products = () => {
         gap-6
         "
       >
-        {products.map((product) => (
+        {filteredProducts.map((product) => (
           <motion.div
             variants={itemVariants}
             whileHover={{ y: -8, scale: 1.02 }}
